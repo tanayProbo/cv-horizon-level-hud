@@ -1,67 +1,44 @@
-# CV Horizon Level HUD
+# cv-horizon-level-hud
 
-![OpenCV](https://img.shields.io/badge/OpenCV-4.8%2B-5C3EE8?logo=opencv&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-00C853?logo=github)](https://tanayprobo.github.io/cv-horizon-level-hud/)
+Gradient-based artificial horizon roll indicator.
 
-> **Aviation-style artificial horizon roll detector built with Hough line geometry.**
+Live deployment: https://tanayprobo.github.io/cv-horizon-level-hud/
 
-Category: **Computational Photography & Geometry**
+## Web (Full-Window)
 
-## Features
+Open the deployment URL above in a modern browser. It runs client-side with zero external dependencies and supports live camera (`Camera` / `Flip` / `Mirror`), image or video upload (or drag-and-drop), A/B split comparison, PNG snapshots, and WebM recording.
 
-- Detects dominant near-horizontal edges via Canny + HoughLinesP
-- Renders a crisp fighter-jet style center reticle and pitch ladder
-- Smoothed roll-angle readout in degrees
+- `H`: Toggle HUD visibility
+- `Space`: Hold to compare raw input
+- `P`: Pause / resume
+- `M`: Mirror camera
+- `S`: Save PNG snapshot
+- `F`: Fullscreen
 
-
-## Live Web Deployment
-
-Run directly in your browser (webcam, image upload, or built-in animated demo — zero install):
-
-👉 **https://tanayprobo.github.io/cv-horizon-level-hud/**
-
-## Installation
+## Local CLI (Python + OpenCV)
 
 ```bash
 git clone https://github.com/tanayProbo/cv-horizon-level-hud.git
 cd cv-horizon-level-hud
 pip install -r requirements.txt
-```
-
-## Usage
-
-Run with live webcam:
-
-```bash
 python main.py
 ```
 
-Run with an image or video file:
+Options:
 
 ```bash
+python main.py --fullscreen
 python main.py --input path/to/video_or_image
-```
-
-Run in built-in synthetic demo mode (no webcam required):
-
-```bash
 python main.py --demo --save-frame output.png --max-frames 30
 ```
 
-## Controls
+CLI controls:
 
-- Point at any horizon or architectural line
-- `q` or `Esc`: Quit
-- `s`: Save a snapshot PNG
-
-## Tech Stack
-
-- Python 3
-- OpenCV (`cv2`)
-- NumPy
+- Point at a horizon or edge
+- `f`: Toggle fullscreen
+- `s`: Save snapshot PNG
+- `q` / `Esc`: Quit
 
 ## License
 
-MIT © 2026 [tanayProbo](https://github.com/tanayProbo)
+MIT
